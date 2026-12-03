@@ -1,0 +1,86 @@
+
+
+Win+R，regedit打开注册表编辑器；
+2、找到路径HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings；
+3、右键->新建->DWORD(32位值)，命名为“FlightSettingsMaxPauseDays”，选择“十进制”，值设置为36542；
+ 4、Windows设置，选择“更新和安全”，进入“Windows更新”，选择“高级选项”，“暂停更新”最即可暂停100年。
+
+
+
+
+[/Script/OnlineSubsystem]
+DefaultPlatformService = Null
+
+[/Script/OnlineSubsystemUtils.IpNetDriver]
+NetConnectionClassName = "/Script/OnlineSubsystemUtils.IpNetConnection"
+
+Aa907-92FBFD19409F3029EE5560984A597C2A
+
+ 192.168.30.9:0
+
+
+IPv4 地址 . . . . . . . . . . . . : 192.168.30.9
+
+
+
+
+
+[/Script/OnlineSubsystemUtils.IpNetDriver]
+ConnectionTimeout = 5.0
+InitialConnectionTimeout = 5.0
+MaxClientRate = 1000000
+
+///////////////////////////////////////////////////////////////////////////////////////
+cd D/Git_WorkSpace/
+git init
+git add .
+git commit -m "Commit1"
+git branch -M master
+git remote add origin https://github.com/3194096858/GASDemo.git
+git push -u origin master
+////////////////////////////////////////////////////////////////////////////////////////
+git pull origin master
+
+
+
+
+tusing UnrealBuildTool;
+
+public class GASDemo2 : ModuleRules
+{
+	public GASDemo2(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+	
+		PublicDependencyModuleNames.AddRange(new string[] { "Core",
+			"CoreUObject", 
+			"Engine",
+			"InputCore", 
+			"EnhancedInput" ,
+			"UMG", 
+			"Slate",
+			"SlateCore", 
+			"NavigationSystem",
+			"Niagara", 
+			"GameplayTags",
+			"OnlineSubsystem", 
+			"OnlineSubsystemUtils",
+			"OnlineSubsystemNull",
+			"GameplayAbilitySystem",
+			"GameplayAbilities",
+            "GameplayTasks",
+            "GameplayTags"});
+
+		PrivateDependencyModuleNames.AddRange(new string[] {  });
+
+		// Uncomment if you are using Slate UI
+		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
+		
+		// Uncomment if you are using online features
+		// PrivateDependencyModuleNames.Add("OnlineSubsystem");
+
+		// To include OnlineSubsystemSteam, add it to the plugins section in your uproject file with the Enabled attribute set to true
+	}
+}
+
+
